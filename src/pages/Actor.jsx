@@ -62,7 +62,7 @@ const Actor = () => {
           <>
             <img
               className="absolute inset-0 w-full h-full object-cover"
-              src={`${import.meta.env.VITE_IMG_URL}/${actorDetails.profile_path}`}
+              src={`${import.meta.env.VITE_IMG_URL}${actorDetails.profile_path}`}
               alt={actorDetails.name}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/40" />
@@ -73,7 +73,7 @@ const Actor = () => {
           {actorDetails.profile_path && (
             <img
               className="w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[300px] md:h-[300px] lg:w-[400px] lg:h-[400px] object-cover rounded-full shadow-2xl flex-shrink-0"
-              src={`${import.meta.env.VITE_IMG_URL}/${actorDetails.profile_path}`}
+              src={`${import.meta.env.VITE_IMG_URL}${actorDetails.profile_path}`}
               alt={actorDetails.name}
             />
           )}
@@ -174,7 +174,7 @@ const Actor = () => {
                                   bg-black shadow-2xl group-hover:shadow-3xl transition-all duration-300
                                   border border-white/10">
                       <img
-                        src={`${import.meta.env.VITE_IMG_URL}/${movie.poster_path}`}
+                        src={`${import.meta.env.VITE_IMG_URL}${movie.poster_path}`}
                         alt={movie.title || movie.original_title}
                         className="w-full h-full object-cover transition-transform duration-300
                                  "

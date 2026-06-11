@@ -69,7 +69,7 @@ const Home = () => {
     <div className="h-[70vh] sm:h-[80vh] md:h-[100vh] w-full relative">
       <img
         className="h-full w-full object-cover"
-        src={`${import.meta.env.VITE_IMG_URL}/${movie.backdrop_path}`}
+        src={`${import.meta.env.VITE_IMG_URL}${movie.backdrop_path}`}
         alt=""
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/60 to-transparent" />
@@ -78,7 +78,7 @@ const Home = () => {
       <div className="flex flex-col sm:flex-row absolute z-10 gap-4 sm:gap-6 md:gap-10 bottom-4 sm:bottom-8 md:bottom-20 left-4 sm:left-8 md:left-20 right-4 sm:right-8 md:right-auto items-start sm:items-end text-white">
         <img
           className="w-[120px] sm:w-[180px] md:w-[250px] lg:w-[400px] shadow-lg border-white rounded-lg sm:rounded-xl md:rounded-[20px] flex-shrink-0"
-          src={`${import.meta.env.VITE_IMG_URL}/${movie.poster_path}`}
+          src={`${import.meta.env.VITE_IMG_URL}${movie.poster_path}`}
           alt=""
         />
 

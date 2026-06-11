@@ -93,14 +93,14 @@ const Movie = () => {
             <div className="flex justify-start items-end h-[70vh] sm:h-[80vh] md:h-[100vh] relative">
                 <img
                     className="h-full w-full object-cover"
-                    src={`${import.meta.env.VITE_IMG_URL}/${details.backdrop_path}`}
+                    src={`${import.meta.env.VITE_IMG_URL}${details.backdrop_path}`}
                     alt=""
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/60 to-transparent" />
                 <div className="absolute z-10 bottom-4 sm:bottom-8 md:bottom-20 left-4 sm:left-8 md:left-20 right-4 sm:right-8 md:right-auto flex flex-col sm:flex-row items-start sm:items-end gap-4 sm:gap-6 md:gap-10">
                     <img 
                         className="w-[120px] sm:w-[180px] md:w-[250px] lg:w-[400px] rounded-lg sm:rounded-xl md:rounded-[20px] shadow-2xl flex-shrink-0" 
-                        src={`${import.meta.env.VITE_IMG_URL}/${details.poster_path}`} 
+                        src={`${import.meta.env.VITE_IMG_URL}${details.poster_path}`} 
                         alt="" 
                     />
                     <div className="flex flex-col gap-3 sm:gap-4 md:gap-5 text-white flex-1">
@@ -202,7 +202,7 @@ const Movie = () => {
                                         <div className="relative overflow-hidden rounded-full group-hover:scale-105 transition-transform duration-300">
                                             <img
                                                 className="w-full aspect-square object-cover rounded-full"
-                                                src={`${import.meta.env.VITE_IMG_URL}/${cast.profile_path}`}
+                                                src={`${import.meta.env.VITE_IMG_URL}${cast.profile_path}`}
                                                 alt={cast.name}
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>

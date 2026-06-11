@@ -463,7 +463,7 @@ const Explore = () => {
                           bg-black shadow-2xl group-hover:shadow-3xl transition-all duration-300
                            border border-white/10">
               <img
-                src={`${import.meta.env.VITE_IMG_URL}/${movie.poster_path}`}
+                src={`${import.meta.env.VITE_IMG_URL}${movie.poster_path}`}
                 alt={movie.title || movie.original_title}
                 className="w-full h-full object-cover transition-transform duration-300
                          group-hover:scale-110"

@@ -83,7 +83,7 @@ const Watch = () => {
                         <SwiperSlide key={movie.id}>
                             <div className="rounded-xl overflow-hidden cursor-pointer">
                                 <img
-                                    src={`${import.meta.env.VITE_IMG_URL}/${movie.poster_path}`}
+                                    src={`${import.meta.env.VITE_IMG_URL}${movie.poster_path}`}
                                     alt=""
                                     className="w-full h-full object-cover"
                                     onClick={() => navigate(`/movie/${movie.id}`)}
