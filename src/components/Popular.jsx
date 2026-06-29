@@ -7,9 +7,11 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { useNavigate } from "react-router-dom";
+import { RowSectionSkeleton } from "./Skeleton";
 
 const Popular = () => {
   const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const navigate = useNavigate()
   useEffect(() => {
@@ -19,11 +21,14 @@ const Popular = () => {
         setMovies(data.results);
       } catch (err) {
         console.error(err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchMovies();
   }, []);
 
+  if (loading) return <RowSectionSkeleton />;
   if (!movies.length) return null;
 
 
@@ -50,7 +55,7 @@ const Popular = () => {
     <div className="w-full mt-8 sm:mt-12 md:mt-16 relative">
   {/* Left Button */}
   <button
-    className="swiper-prev absolute -left-4 sm:-left-8 md:-left-15 top-1/2 cursor-pointer -translate-y-1/2 z-20
+    className="popular-prev absolute -left-4 sm:-left-8 md:-left-15 top-1/2 cursor-pointer -translate-y-1/2 z-20
                bg-white text-black w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center
                justify-center shadow-lg hover:scale-110 transition"
   >
@@ -59,7 +64,7 @@ const Popular = () => {
 
   {/* Right Button */}
   <button
-    className="swiper-next absolute -right-4 sm:-right-8 md:-right-15 top-1/2 cursor-pointer -translate-y-1/2 z-20
+    className="popular-next absolute -right-4 sm:-right-8 md:-right-15 top-1/2 cursor-pointer -translate-y-1/2 z-20
                bg-white text-black w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center
                justify-center shadow-lg hover:scale-110 transition"
   >
@@ -77,8 +82,8 @@ const Popular = () => {
     }}
     grabCursor
     navigation={{
-      prevEl: ".swiper-prev",
-      nextEl: ".swiper-next",
+      prevEl: ".popular-prev",
+      nextEl: ".popular-next",
     }}
   >
     {movies.map((movie) => (

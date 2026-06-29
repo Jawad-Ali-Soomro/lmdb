@@ -10,6 +10,7 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import VideoModal from "../components/VideoModal";
+import Skeleton, { PosterRowSkeleton } from "../components/Skeleton";
 import { toggleFavorite } from "../store/slices/favoritesSlice";
 import { toggleWatchlist } from "../store/slices/watchlistSlice";
 
@@ -19,6 +20,7 @@ const Movie = () => {
     const [creadits, setCredits] = useState({})
     const [recommendations, setRecommendations] = useState({})
     const [activeVideo, setActiveVideo] = useState(null)
+    const [loading, setLoading] = useState(true)
     const { movieId } = useParams()
     const dispatch = useDispatch()
     
@@ -29,6 +31,7 @@ const Movie = () => {
     const isInWatchlist = watchlist.some((m) => m.id === details.id)
       useEffect(() => {
   const fetchAll = async () => {
+    setLoading(true)
     try {
       const [d, c, r] = await Promise.all([
         getMovieDetails(movieId),
@@ -40,6 +43,8 @@ const Movie = () => {
       setRecommendations(r)
     } catch (e) {
       console.error(e)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -88,6 +93,53 @@ const Movie = () => {
             }));
         }
     };
+    if (loading) {
+        return (
+            <div className="flex flex-col">
+                <div className="flex justify-start items-end h-[70vh] sm:h-[80vh] md:h-[100vh] relative overflow-hidden">
+                    <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-black/60 to-transparent" />
+                    <div className="absolute z-10 bottom-4 sm:bottom-8 md:bottom-20 left-4 sm:left-8 md:left-20 right-4 sm:right-8 md:right-auto flex flex-col sm:flex-row items-start sm:items-end gap-4 sm:gap-6 md:gap-10 w-full">
+                        <Skeleton className="w-[120px] h-[180px] sm:w-[180px] sm:h-[270px] md:w-[250px] md:h-[375px] lg:w-[400px] lg:h-[600px] rounded-lg sm:rounded-xl md:rounded-[20px] flex-shrink-0" />
+                        <div className="flex flex-col gap-3 sm:gap-4 md:gap-5 flex-1 w-full">
+                            <Skeleton className="h-8 sm:h-10 w-2/3" />
+                            <Skeleton className="h-5 w-1/2" />
+                            <div className="flex gap-2">
+                                <Skeleton className="w-8 h-8 sm:w-10 sm:h-10 rounded-full" />
+                                <Skeleton className="w-8 h-8 sm:w-10 sm:h-10 rounded-full" />
+                                <Skeleton className="w-8 h-8 sm:w-10 sm:h-10 rounded-full" />
+                            </div>
+                            <Skeleton className="h-4 w-full max-w-3xl" />
+                            <Skeleton className="h-4 w-5/6 max-w-3xl" />
+                            <Skeleton className="h-4 w-3/4 max-w-3xl" />
+                            <div className="flex gap-2 sm:gap-3 md:gap-5 flex-wrap">
+                                <Skeleton className="h-9 sm:h-11 w-24 sm:w-28 rounded-full" />
+                                <Skeleton className="h-9 sm:h-11 w-24 sm:w-28 rounded-full" />
+                                <Skeleton className="h-9 sm:h-11 w-24 sm:w-28 rounded-full" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="p-4 sm:p-8 md:p-12 lg:p-20">
+                    <Skeleton className="h-7 sm:h-9 w-48 sm:w-64 mb-6 sm:mb-8 md:mb-10" />
+                    <div className="grid grid-flow-col auto-cols-[45%] sm:auto-cols-[31%] md:auto-cols-[23%] lg:auto-cols-[19%] gap-3 sm:gap-4 md:gap-5 overflow-hidden">
+                        {Array.from({ length: 7 }).map((_, i) => (
+                            <div key={i} className="flex flex-col items-center gap-3">
+                                <Skeleton className="w-full aspect-square rounded-full" />
+                                <Skeleton className="h-4 w-3/4" />
+                                <Skeleton className="h-3 w-1/2" />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <div className="p-4 sm:p-8 md:p-12 lg:p-20">
+                    <Skeleton className="h-7 sm:h-9 w-48 sm:w-64 mb-6 sm:mb-8 md:mb-10" />
+                    <PosterRowSkeleton />
+                </div>
+            </div>
+        )
+    }
+
     return (
         <div className="flex flex-col" key={movieId}>
             <div className="flex justify-start items-end h-[70vh] sm:h-[80vh] md:h-[100vh] relative">

@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { IoFilter } from "react-icons/io5";
+import { PosterGridSkeleton } from "../components/Skeleton";
 
 const Explore = () => {
   const [movies, setMovies] = useState([]);
@@ -230,8 +231,11 @@ const Explore = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-white text-2xl font-bold">Loading...</div>
+      <div className="min-h-screen pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="mb-6 sm:mb-8">
+          <div className="skeleton h-9 sm:h-12 w-2/3 max-w-md rounded-md" />
+        </div>
+        <PosterGridSkeleton count={20} />
       </div>
     );
   }

@@ -5,12 +5,14 @@ import "swiper/css";
 
 import { getMovieVideos, getNowPlayingMovies, getMovieDetails } from "../utils/tmdb";
 import VideoModal from "./VideoModal";
+import Skeleton from "./Skeleton";
 
 const TrailerSwiper = () => {
   const [videos, setVideos] = useState([]);
   const [activeVideo, setActiveVideo] = useState(null);
   const [movieName, setMovieName] = useState("");
   const [movieId, setMovieId] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchRandomMovie = async () => {
@@ -44,11 +46,25 @@ const TrailerSwiper = () => {
         }
       } catch (err) {
         console.error("Error fetching random movie:", err);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchRandomMovie();
   }, []);
+
+  if (loading) {
+    return (
+      <section className="p-4 sm:p-8 md:p-12 lg:p-20">
+        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
+          <Skeleton className="h-7 sm:h-8 md:h-9 w-48 sm:w-64" />
+          <Skeleton className="h-5 sm:h-6 w-32 sm:w-44" />
+        </div>
+        <Skeleton className="aspect-video w-full rounded-xl" />
+      </section>
+    );
+  }
 
   if (!videos.length) return null;
 
@@ -68,7 +84,7 @@ const TrailerSwiper = () => {
 
       {/* Left Button */}
       <button
-        className="swiper-prev absolute left-2 sm:left-4 md:left-7 top-1/2 cursor-pointer -translate-y-1/2 z-20
+        className="trailer-prev absolute left-2 sm:left-4 md:left-7 top-1/2 cursor-pointer -translate-y-1/2 z-20
                bg-white/95 backdrop-blur-sm text-black w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center
                justify-center shadow-2xl hover:scale-110 hover:bg-white transition-all
                hover:shadow-3xl border border-white/20"
@@ -78,7 +94,7 @@ const TrailerSwiper = () => {
 
       {/* Right Button */}
       <button
-        className="swiper-next absolute right-2 sm:right-4 md:right-7 top-1/2 cursor-pointer -translate-y-1/2 z-20
+        className="trailer-next absolute right-2 sm:right-4 md:right-7 top-1/2 cursor-pointer -translate-y-1/2 z-20
                bg-white/95 backdrop-blur-sm text-black w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center
                justify-center shadow-2xl hover:scale-110 hover:bg-white transition-all
                hover:shadow-3xl border border-white/20"
@@ -91,8 +107,8 @@ const TrailerSwiper = () => {
         spaceBetween={20}
         slidesPerView={videos.length === 1 ? 1 : 1.5}
         navigation={{
-          prevEl: ".swiper-prev",
-          nextEl: ".swiper-next",
+          prevEl: ".trailer-prev",
+          nextEl: ".trailer-next",
         }}
       
       >

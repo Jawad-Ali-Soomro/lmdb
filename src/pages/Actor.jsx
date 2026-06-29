@@ -8,6 +8,7 @@ import "swiper/css/navigation";
 import { FaLocationPin } from "react-icons/fa6";
 import { MdLocationPin } from "react-icons/md";
 import { GiFlame } from "react-icons/gi";
+import Skeleton, { PosterRowSkeleton } from "../components/Skeleton";
 
 const Actor = () => {
   const { actorId } = useParams();
@@ -48,8 +49,30 @@ const Actor = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-white text-2xl font-bold">Loading...</div>
+      <div className="min-h-screen pb-12 sm:pb-16 md:pb-20">
+        <div className="relative h-[70vh] sm:h-[80vh] md:h-[100vh] flex items-end overflow-hidden">
+          <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/40" />
+          <div className="relative z-10 px-4 sm:px-8 md:px-12 lg:px-20 pb-8 sm:pb-12 md:pb-20 flex flex-col sm:flex-row gap-4 sm:gap-6 md:gap-10 items-center sm:items-end w-full">
+            <Skeleton className="w-[150px] h-[150px] sm:w-[200px] sm:h-[200px] md:w-[300px] md:h-[300px] lg:w-[400px] lg:h-[400px] rounded-full flex-shrink-0" />
+            <div className="flex-1 w-full">
+              <Skeleton className="h-9 sm:h-12 w-2/3 mb-4" />
+              <Skeleton className="h-5 w-1/2 mb-6" />
+              <Skeleton className="h-7 w-40 mb-3" />
+              <Skeleton className="h-4 w-full max-w-3xl mb-2" />
+              <Skeleton className="h-4 w-5/6 max-w-3xl mb-2" />
+              <Skeleton className="h-4 w-3/4 max-w-3xl mb-6" />
+              <div className="flex gap-2 sm:gap-3 md:gap-4 flex-wrap">
+                <Skeleton className="h-8 sm:h-10 w-28 rounded-full" />
+                <Skeleton className="h-8 sm:h-10 w-20 rounded-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="px-4 sm:px-8 md:px-12 lg:px-20 mt-8 sm:mt-12 md:mt-16 lg:mt-20">
+          <Skeleton className="h-8 sm:h-10 w-40 sm:w-56 mb-6 sm:mb-8 md:mb-10" />
+          <PosterRowSkeleton />
+        </div>
       </div>
     );
   }

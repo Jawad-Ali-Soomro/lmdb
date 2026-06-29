@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { getNowPlayingMovies, getMovieVideos } from "../utils/tmdb";
 import { HiBookmark, HiMiniLanguage, HiPlay, HiStar } from "react-icons/hi2";
 import VideoModal from "./VideoModal";
+import { HeroSkeleton } from "./Skeleton";
 import { toggleWatchlist } from "../store/slices/watchlistSlice";
 
 const Home = () => {
@@ -63,7 +64,7 @@ const Home = () => {
     }
   };
 
-  if (!movie) return null;
+  if (!movie) return <HeroSkeleton />;
 
   return (
     <div className="h-[70vh] sm:h-[80vh] md:h-[100vh] w-full relative">
